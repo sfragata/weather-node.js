@@ -32,6 +32,25 @@ test.describe('Weather App Frontend', function () {
     await expect(submitButton).toBeEnabled();
   });
 
+  test('should select a city suggestion with the keyboard', async function ({ page }) {
+    await page.route('**/weather/city/list', function (route) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ cities: ['London, GB'] })
+      });
+    });
+
+    await page.goto('/weather/index.html');
+    const cityInput = page.locator('input#city');
+    await cityInput.fill('Lon');
+    await expect(page.locator('.ui-autocomplete li')).toHaveText('London, GB');
+    await cityInput.press('ArrowDown');
+    await cityInput.press('Enter');
+    await expect(cityInput).toHaveValue('London, GB');
+    await expect(page.locator('.ui-autocomplete')).toHaveCount(0);
+  });
+
   test('should redirect root to weather page', async function ({ page }) {
     await page.goto('/');
     await expect(page).toHaveURL(/\/weather\/index\.html/);

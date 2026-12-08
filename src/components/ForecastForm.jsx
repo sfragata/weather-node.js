@@ -85,9 +85,15 @@ function ForecastForm(props) {
       setActiveSuggestion(function (prev) {
         return prev > 0 ? prev - 1 : 0;
       });
-    } else if (e.key === 'Enter' && activeSuggestion >= 0) {
+    } else if (e.key === 'Enter' && Number.isInteger(activeSuggestion) &&
+      activeSuggestion >= 0 && activeSuggestion < suggestions.length) {
       e.preventDefault();
-      handleSuggestionClick(suggestions[activeSuggestion]);
+      var selectedSuggestion = suggestions.find(function (suggestion, index) {
+        return index === activeSuggestion;
+      });
+      if (selectedSuggestion !== undefined) {
+        handleSuggestionClick(selectedSuggestion);
+      }
     } else if (e.key === 'Escape') {
       setShowSuggestions(false);
     }
