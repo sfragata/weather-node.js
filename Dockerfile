@@ -26,9 +26,6 @@ COPY --from=build /weather/public/javascript/bundle.js /weather/public/javascrip
 
 RUN npm ci --omit=dev
 
-ENV OPEN_WEATHER_API_KEY=""
-ENV GOOGLE_API_KEY=""
-
 EXPOSE 3000
 
 USER node
